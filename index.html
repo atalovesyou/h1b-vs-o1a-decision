@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H-1B vs O-1A Decision Tree | Which Visa Path is Right for You?</title>
+    <meta name="description" content="With the new $100K H-1B fee, should you stick with H-1B or switch to O-1A self-petition? This interactive guide helps you decide.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --h1b: #f59e0b;
+            --o1a: #10b981;
+            --eb1a: #3b82f6;
+            --bg: #0f0f1a;
+            --bg-card: #1a1a2e;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #2d2d44;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .alert {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+        
+        .alert-icon { font-size: 1.25rem; }
+        .alert-text { font-size: 0.9rem; color: #fcd34d; }
+        .alert-text strong { color: #fef3c7; }
+        
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--h1b), var(--o1a));
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+        
+        .comparison-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .path-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            text-align: center;
+        }
+        
+        .path-card.h1b { border-top: 3px solid var(--h1b); }
+        .path-card.o1a { border-top: 3px solid var(--o1a); }
+        
+        .path-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .path-card.h1b .path-title { color: var(--h1b); }
+        .path-card.o1a .path-title { color: var(--o1a); }
+        
+        .path-cost {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+        
+        .path-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+        
+        .card h2 {
+            font-size: 1.1rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .question {
+            margin-bottom: 1.5rem;
+        }
+        
+        .question-text {
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .option.selected {
+            background: rgba(139, 92, 246, 0.2);
+            border-color: var(--primary);
+        }
+        
+        .option input {
+            display: none;
+        }
+        
+        .option-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .option.selected .option-radio {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+        
+        .option.selected .option-radio::after {
+            content: '✓';
+            color: white;
+            font-size: 0.75rem;
+        }
+        
+        .option-text {
+            flex: 1;
+            font-size: 0.95rem;
+        }
+        
+        .option-points {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            padding: 0.25rem 0.5rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 0.25rem;
+        }
+        
+        button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .results {
+            display: none;
+        }
+        
+        .results.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .recommendation {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .recommendation.h1b {
+            background: rgba(245, 158, 11, 0.1);
+            border: 2px solid var(--h1b);
+        }
+        
+        .recommendation.o1a {
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid var(--o1a);
+        }
+        
+        .recommendation.eb1a {
+            background: rgba(59, 130, 246, 0.1);
+            border: 2px solid var(--eb1a);
+        }
+        
+        .recommendation.explore {
+            background: rgba(139, 92, 246, 0.1);
+            border: 2px solid var(--primary);
+        }
+        
+        .rec-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .rec-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .recommendation.h1b .rec-title { color: var(--h1b); }
+        .recommendation.o1a .rec-title { color: var(--o1a); }
+        .recommendation.eb1a .rec-title { color: var(--eb1a); }
+        .recommendation.explore .rec-title { color: var(--primary); }
+        
+        .rec-subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        
+        .breakdown {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .breakdown h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .score-bar {
+            margin-bottom: 1rem;
+        }
+        
+        .score-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .score-track {
+            height: 8px;
+            background: var(--bg);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .score-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        .score-fill.h1b { background: var(--h1b); }
+        .score-fill.o1a { background: var(--o1a); }
+        .score-fill.eb1a { background: var(--eb1a); }
+        
+        .path-details {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .path-details h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .detail-item {
+            display: flex;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--bg);
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .detail-icon { font-size: 1.25rem; }
+        .detail-text { font-size: 0.9rem; }
+        .detail-text strong { color: var(--text); }
+        
+        .next-steps {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(59, 130, 246, 0.1));
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .next-steps h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .next-steps p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .cta-btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: white;
+            color: var(--bg);
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .reset-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+        
+        .reset-btn:hover {
+            background: var(--bg-card);
+            transform: none;
+            box-shadow: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        
+        footer a { color: var(--primary); text-decoration: none; }
+        
+        @media (max-width: 640px) {
+            h1 { font-size: 1.5rem; }
+            .comparison-box { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="alert">
+            <span class="alert-icon">⚠️</span>
+            <div class="alert-text">
+                <strong>September 2025 Update:</strong> New $100K H-1B petition fee makes alternative visa paths more attractive. This tool helps you evaluate your options.
+            </div>
+        </div>
+        
+        <header>
+            <div class="badge">🔀 Decision Guide</div>
+            <h1>H-1B vs O-1A: Which Path?</h1>
+            <p class="subtitle">Answer 8 questions to discover your best visa strategy</p>
+        </header>
+        
+        <div class="comparison-box">
+            <div class="path-card h1b">
+                <div class="path-title">H-1B Path</div>
+                <div class="path-cost">$110K+</div>
+                <div class="path-note">Employer-sponsored • Lottery • Annual cap</div>
+            </div>
+            <div class="path-card o1a">
+                <div class="path-title">O-1A / EB-1A Path</div>
+                <div class="path-cost">$5-30K</div>
+                <div class="path-note">Self-petition • No lottery • No cap</div>
+            </div>
+        </div>
+        
+        <div id="quiz">
+            <div class="card">
+                <h2>🎓 Your Profile</h2>
+                
+                <div class="question" data-q="1">
+                    <div class="question-text">Do you have significant achievements in your field? (Awards, patents, publications, press coverage)</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q1" value="strong">
+                            <div class="option-radio"></div>
+                            <span class="option-text">Yes, multiple notable achievements</span>
+                            <span class="option-points">+O1A +EB1A</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="some">
+                            <div class="option-radio"></div>
+                            <span class="option-text">Some, but still building</span>
+                            <span class="option-points">+O1A</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="none">
+                            <div class="option-radio"></div>
+                            <span class="option-text">Not really, just good work experience</span>
+                            <span class="option-points">+H1B</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question" data-q="2">
+                    <div class="question-text">What's your current salary range?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q2" value="high">
+                            <div class="option-radio"></div>
+                            <span class="option-text">$200K+ (top 10% in my field)</span>
+                            <span class="option-points">+O1A +EB1A</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="mid">
+                            <div class="option-radio"></div>
+                            <span class="option-text">$120K-$200K (competitive)</span>
+                            <span class="option-points">+H1B +O1A</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="low">
+                            <div class="option-radio"></div>
+                            <span class="option-text">Under $120K</span>
+                            <span class="option-points">+H1B</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>💼 Your Employer</h2>
+                
+                <div class="question" data-q="3">
+                    <div class="question-text">How likely is your employer to pay the $100K+ H-1B fee?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q3" value="yes">
+                            <div class="option-radio"></div>
+                            <span class="option-text">Very likely (big tech, large company)</span>
+                            <span class="option-points">+H1B</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="maybe">
+                            <div class="option-radio"></div>
+                            <span class="option-text">Uncertain (mid-size, startup)</span>
+                            <span class="option-points">+O1A</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="no">
+                            <div class="option-radio"></div>
+                            <span class="option-text">Unlikely (small company, budget-conscious)</span>
+                            <span class="option-points">+O1A +EB1A</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question" data-q="4">
+                    <div class="question-text">Are you tied to this specific employer?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q4" value="tied">
+                            <div class="option-radio"></div>
+                            <span class="option-text">Yes, I want to stay at this company</span>
+                            <span class="option-points">+H1B</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="flexible">
+                            <div class="option-radio"></div>
+                            <span class="option-text">Somewhat flexible</span>
+                            <span class="option-points">+O1A</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="independent">
+                            <div class="option-radio"></div>
+                            <span class="option-text">I want job flexibility / entrepreneurship</span>
+                            <span class="option-points">+O1A +EB1A</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>⏱️ Timeline & Risk</h2>
+                
+                <div class="question" data-q="5">
+                    <div class="question-text">How urgent is your visa situation?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q5" value="stable">
+                            <div class="option-radio"></div>
+                            <span class="option-text">Stable (H-1B or valid status for 2+ years)</span>
+                            <span class="option-points">+EB1A</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="moderate">
+                            <div class="option-radio"></div>
+                            <span class="option-text">Need to act within 1 year</span>
+                            <span class="option-points">+O1A</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="urgent">
+                            <div class="option-radio"></div>
+                            <span class="option-text">Urgent (OPT expiring, status change needed)</span>
+                            <span class="option-points">+H1B +O1A</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question" data-q="6">
+                    <div class="question-text">Your risk tolerance for visa applications?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q6" value="conservative">
+                            <div class="option-radio"></div>
+                            <span class="option-text">Conservative (prefer established, safe paths)</span>
+                            <span class="option-points">+H1B</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q6" value="moderate">
+                            <div class="option-radio"></div>
+                            <span class="option-text">Moderate (willing to try if odds are good)</span>
+                            <span class="option-points">+O1A</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q6" value="aggressive">
+                            <div class="option-radio"></div>
+                            <span class="option-text">Aggressive (comfortable with some uncertainty)</span>
+                            <span class="option-points">+O1A +EB1A</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>🎯 Long-Term Goals</h2>
+                
+                <div class="question" data-q="7">
+                    <div class="question-text">What's your ultimate immigration goal?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q7" value="temp">
+                            <div class="option-radio"></div>
+                            <span class="option-text">Work in US temporarily (5-10 years)</span>
+                            <span class="option-points">+H1B +O1A</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q7" value="gc">
+                            <div class="option-radio"></div>
+                            <span class="option-text">Get a Green Card eventually</span>
+                            <span class="option-points">+EB1A</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q7" value="fast">
+                            <div class="option-radio"></div>
+                            <span class="option-text">Fastest path to permanent residency</span>
+                            <span class="option-points">+EB1A</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question" data-q="8">
+                    <div class="question-text">Are you from India or China? (Affects green card wait times)</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q8" value="backlog">
+                            <div class="option-radio"></div>
+                            <span class="option-text">Yes (India or China)</span>
+                            <span class="option-points">+EB1A</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q8" value="current">
+                            <div class="option-radio"></div>
+                            <span class="option-text">No (other country)</span>
+                            <span class="option-points">+H1B +O1A</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <button onclick="calculate()" id="calculateBtn" disabled>🔮 Get My Recommendation</button>
+        </div>
+        
+        <div id="results" class="results">
+            <div id="recommendation" class="recommendation">
+                <div class="rec-icon" id="recIcon">🎯</div>
+                <div class="rec-title" id="recTitle">Calculating...</div>
+                <div class="rec-subtitle" id="recSubtitle">Based on your profile</div>
+            </div>
+            
+            <div class="breakdown">
+                <h3>📊 Path Scores</h3>
+                <div class="score-bar">
+                    <div class="score-label">
+                        <span>H-1B (Employer-Sponsored)</span>
+                        <span id="h1bScore">0%</span>
+                    </div>
+                    <div class="score-track">
+                        <div class="score-fill h1b" id="h1bBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="score-bar">
+                    <div class="score-label">
+                        <span>O-1A (Extraordinary Ability)</span>
+                        <span id="o1aScore">0%</span>
+                    </div>
+                    <div class="score-track">
+                        <div class="score-fill o1a" id="o1aBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="score-bar">
+                    <div class="score-label">
+                        <span>EB-1A (Green Card Direct)</span>
+                        <span id="eb1aScore">0%</span>
+                    </div>
+                    <div class="score-track">
+                        <div class="score-fill eb1a" id="eb1aBar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="path-details">
+                <h3 id="detailsTitle">💡 Why This Path?</h3>
+                <div id="detailsList">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+            
+            <div class="next-steps">
+                <h3>Ready to Take the Next Step?</h3>
+                <p>Get a personalized assessment of your O-1A or EB-1A eligibility from immigration experts.</p>
+                <a href="https://opensphere.ai" class="cta-btn" target="_blank">Book Free Consultation →</a>
+            </div>
+            
+            <button class="reset-btn" onclick="reset()">↩️ Start Over</button>
+        </div>
+        
+        <footer>
+            <p>Built by <a href="https://opensphere.ai" target="_blank">OpenSphere</a> • Immigration guidance for exceptional talent</p>
+            <p style="margin-top: 0.5rem; font-size: 0.75rem;">Not legal advice. Consult an immigration attorney for your specific situation.</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Track selections
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const name = this.querySelector('input').name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                    input.closest('.option').classList.remove('selected');
+                });
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+                checkAllAnswered();
+            });
+        });
+        
+        function checkAllAnswered() {
+            const totalQuestions = 8;
+            let answered = 0;
+            for (let i = 1; i <= totalQuestions; i++) {
+                if (document.querySelector(`input[name="q${i}"]:checked`)) {
+                    answered++;
+                }
+            }
+            document.getElementById('calculateBtn').disabled = answered < totalQuestions;
+        }
+        
+        function calculate() {
+            let h1b = 0, o1a = 0, eb1a = 0;
+            
+            // Q1: Achievements
+            const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+            if (q1 === 'strong') { o1a += 25; eb1a += 25; }
+            else if (q1 === 'some') { o1a += 15; }
+            else { h1b += 20; }
+            
+            // Q2: Salary
+            const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+            if (q2 === 'high') { o1a += 20; eb1a += 20; }
+            else if (q2 === 'mid') { h1b += 10; o1a += 10; }
+            else { h1b += 15; }
+            
+            // Q3: Employer paying
+            const q3 = document.querySelector('input[name="q3"]:checked')?.value;
+            if (q3 === 'yes') { h1b += 25; }
+            else if (q3 === 'maybe') { o1a += 15; }
+            else { o1a += 20; eb1a += 15; }
+            
+            // Q4: Employer flexibility
+            const q4 = document.querySelector('input[name="q4"]:checked')?.value;
+            if (q4 === 'tied') { h1b += 15; }
+            else if (q4 === 'flexible') { o1a += 15; }
+            else { o1a += 20; eb1a += 15; }
+            
+            // Q5: Timeline
+            const q5 = document.querySelector('input[name="q5"]:checked')?.value;
+            if (q5 === 'stable') { eb1a += 20; }
+            else if (q5 === 'moderate') { o1a += 15; }
+            else { h1b += 10; o1a += 15; }
+            
+            // Q6: Risk tolerance
+            const q6 = document.querySelector('input[name="q6"]:checked')?.value;
+            if (q6 === 'conservative') { h1b += 15; }
+            else if (q6 === 'moderate') { o1a += 15; }
+            else { o1a += 10; eb1a += 15; }
+            
+            // Q7: Goal
+            const q7 = document.querySelector('input[name="q7"]:checked')?.value;
+            if (q7 === 'temp') { h1b += 10; o1a += 10; }
+            else if (q7 === 'gc') { eb1a += 20; }
+            else { eb1a += 25; }
+            
+            // Q8: Country
+            const q8 = document.querySelector('input[name="q8"]:checked')?.value;
+            if (q8 === 'backlog') { eb1a += 20; } // EB-1A has no backlog
+            else { h1b += 5; o1a += 5; }
+            
+            // Normalize to percentages
+            const total = h1b + o1a + eb1a;
+            const h1bPct = Math.round((h1b / total) * 100);
+            const o1aPct = Math.round((o1a / total) * 100);
+            const eb1aPct = Math.round((eb1a / total) * 100);
+            
+            // Show results
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('results').classList.add('show');
+            
+            // Animate bars
+            setTimeout(() => {
+                document.getElementById('h1bBar').style.width = h1bPct + '%';
+                document.getElementById('o1aBar').style.width = o1aPct + '%';
+                document.getElementById('eb1aBar').style.width = eb1aPct + '%';
+                document.getElementById('h1bScore').textContent = h1bPct + '%';
+                document.getElementById('o1aScore').textContent = o1aPct + '%';
+                document.getElementById('eb1aScore').textContent = eb1aPct + '%';
+            }, 100);
+            
+            // Determine winner
+            const rec = document.getElementById('recommendation');
+            const icon = document.getElementById('recIcon');
+            const title = document.getElementById('recTitle');
+            const subtitle = document.getElementById('recSubtitle');
+            const detailsTitle = document.getElementById('detailsTitle');
+            const detailsList = document.getElementById('detailsList');
+            
+            if (eb1aPct > o1aPct && eb1aPct > h1bPct) {
+                rec.className = 'recommendation eb1a';
+                icon.textContent = '🏆';
+                title.textContent = 'EB-1A Green Card';
+                subtitle.textContent = 'Direct path to permanent residency without lottery or employer sponsorship';
+                detailsTitle.textContent = '💡 Why EB-1A?';
+                detailsList.innerHTML = `
+                    <div class="detail-item"><span class="detail-icon">✅</span><span class="detail-text"><strong>No lottery</strong> — File anytime, no annual cap</span></div>
+                    <div class="detail-item"><span class="detail-icon">✅</span><span class="detail-text"><strong>Self-petition</strong> — No employer required</span></div>
+                    <div class="detail-item"><span class="detail-icon">✅</span><span class="detail-text"><strong>No backlog</strong> — Current for all countries including India/China</span></div>
+                    <div class="detail-item"><span class="detail-icon">✅</span><span class="detail-text"><strong>Premium processing</strong> — 15 business days</span></div>
+                    <div class="detail-item"><span class="detail-icon">⚠️</span><span class="detail-text"><strong>Higher bar</strong> — Need sustained national/international acclaim</span></div>
+                `;
+            } else if (o1aPct > h1bPct) {
+                rec.className = 'recommendation o1a';
+                icon.textContent = '⭐';
+                title.textContent = 'O-1A Visa';
+                subtitle.textContent = 'Work visa for extraordinary ability — no lottery, more flexibility';
+                detailsTitle.textContent = '💡 Why O-1A?';
+                detailsList.innerHTML = `
+                    <div class="detail-item"><span class="detail-icon">✅</span><span class="detail-text"><strong>No lottery</strong> — File anytime with a sponsoring employer or agent</span></div>
+                    <div class="detail-item"><span class="detail-icon">✅</span><span class="detail-text"><strong>No annual cap</strong> — Unlimited visas available</span></div>
+                    <div class="detail-item"><span class="detail-icon">✅</span><span class="detail-text"><strong>Lower bar than EB-1A</strong> — "Top of field" vs "top of world"</span></div>
+                    <div class="detail-item"><span class="detail-icon">✅</span><span class="detail-text"><strong>Cost</strong> — $5K-15K vs $110K+ for H-1B</span></div>
+                    <div class="detail-item"><span class="detail-icon">⚠️</span><span class="detail-text"><strong>Still need employer</strong> — But more flexibility than H-1B</span></div>
+                `;
+            } else {
+                rec.className = 'recommendation h1b';
+                icon.textContent = '💼';
+                title.textContent = 'H-1B (With Caveats)';
+                subtitle.textContent = 'Traditional path, but evaluate the $100K cost carefully';
+                detailsTitle.textContent = '💡 Why H-1B (Still)?';
+                detailsList.innerHTML = `
+                    <div class="detail-item"><span class="detail-icon">✅</span><span class="detail-text"><strong>Established path</strong> — Well-understood process</span></div>
+                    <div class="detail-item"><span class="detail-icon">✅</span><span class="detail-text"><strong>Lower evidence bar</strong> — Bachelor's + specialty occupation</span></div>
+                    <div class="detail-item"><span class="detail-icon">✅</span><span class="detail-text"><strong>Large employer support</strong> — FAANG likely to pay fees</span></div>
+                    <div class="detail-item"><span class="detail-icon">⚠️</span><span class="detail-text"><strong>$100K+ cost</strong> — Your employer must cover this</span></div>
+                    <div class="detail-item"><span class="detail-icon">⚠️</span><span class="detail-text"><strong>Lottery</strong> — Only ~25% selection rate</span></div>
+                    <div class="detail-item"><span class="detail-icon">⚠️</span><span class="detail-text"><strong>Tied to employer</strong> — Less flexibility</span></div>
+                `;
+            }
+        }
+        
+        function reset() {
+            document.getElementById('quiz').style.display = 'block';
+            document.getElementById('results').classList.remove('show');
+            document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+            document.querySelectorAll('input[type="radio"]').forEach(i => i.checked = false);
+            document.getElementById('calculateBtn').disabled = true;
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
